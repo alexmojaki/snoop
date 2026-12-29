@@ -160,6 +160,9 @@ class Tracer(metaclass=TracerMeta):
         self.variable_whitelist = None
 
     def __call__(self, function):
+        if isinstance(function, (classmethod, staticmethod)):
+            return type(function)(self(function.__func__))
+
         if iscoroutinefunction(function):
             raise NotImplementedError("coroutines are not supported, sorry!")
 

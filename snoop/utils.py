@@ -142,7 +142,11 @@ except Exception:
 
 
 def no_args_decorator(args, kwargs):
-    return len(args) == 1 and inspect.isfunction(args[0]) and not kwargs
+    return (
+        len(args) == 1
+        and (inspect.isfunction(args[0]) or isinstance(args[0], (classmethod, staticmethod)))
+        and not kwargs
+    )
 
 
 class DirectRepr(str):
